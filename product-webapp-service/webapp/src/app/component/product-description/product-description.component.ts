@@ -12,12 +12,10 @@ import { HttpErrorResponse } from '@angular/common/http';
 })
 export class ProductDescriptionComponent implements OnInit{
   cartItems: Product[] = []; 
-  product: Product;
+  product: Product = new Product();
   productId:string='';
 
-  constructor(private route: ActivatedRoute, private productService: ProductService,private router:Router) {
-    this.getProductByProductId();
-  }
+  constructor(private route: ActivatedRoute, private productService: ProductService,private router:Router) {}
 
   ngOnInit(): void {
     this.productId=this.route.snapshot.params["productId"]

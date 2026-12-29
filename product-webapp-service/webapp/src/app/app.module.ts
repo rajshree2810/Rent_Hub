@@ -13,7 +13,8 @@ import { SellbodyComponent } from './sellbody/sellbody.component';
 //import { AddproductComponent } from './addproduct/addproduct.component';
 //import { NgModule } from '@angular/core';
 import { BlogFormComponent } from './blog-form/blog-form.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { DemoBackendInterceptor } from './demo/demo-backend.interceptor';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PaymentComponent } from './payment/payment.component';
@@ -89,7 +90,7 @@ import { MakepaymentComponent } from './component/makepayment/makepayment.compon
     MatTableModule,
     CommonModule
   ],
-  providers: [],
+  providers: [{ provide: HTTP_INTERCEPTORS, useClass: DemoBackendInterceptor, multi: true }],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

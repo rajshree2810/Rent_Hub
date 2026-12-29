@@ -1,3 +1,16 @@
+# RentHub
+
+A rental marketplace built as Spring Boot microservices (authentication, user, product, payment, chat, blog, product history, API gateway, Eureka) with an Angular 15 web app in `product-webapp-service/webapp`.
+
+## Live demo (frontend)
+
+The Angular app is deployed on Vercel from `product-webapp-service/webapp`. The microservice backend is not hosted, so the hosted build runs in **demo mode**: an HTTP interceptor (`src/app/demo`) answers the API calls with sample listings, so you can browse, search, filter, log in with any user name and password, add to cart, check out and see orders. Chat is not available in the demo, and payment is simulated.
+
+- `ng build` (production) uses `src/environments/environment.prod.ts` with `demoMode: true`.
+- `ng serve` uses `src/environments/environment.ts` with `demoMode: false` and talks to the real API gateway on `http://localhost:9999`.
+
+---
+
 # renthub
 
 

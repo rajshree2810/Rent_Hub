@@ -6,6 +6,7 @@ import { Product } from 'src/app/model/product';
 import { OrderServiceService } from 'src/app/order-service.service';
 import { ProfileService } from 'src/app/service/profile.service';
 import { Router } from '@angular/router';
+import { environment } from 'src/environments/environment';
 
 declare var Razorpay: any; 
 @Component({
@@ -28,9 +29,8 @@ export class MakepaymentComponent implements OnInit{
   ngOnInit(): void {
     this.fetchUser();
     this.paymentDetail.amount=0;
-    for(var i=JSON.parse(sessionStorage.getItem('cart')).length;i>=0;i--){
-      this.buyedProduct[i]=JSON.parse(sessionStorage.getItem('cart'))[i];
-    }
+    const cart: Array<Product> = JSON.parse(sessionStorage.getItem('cart') || '[]');
+    this.buyedProduct = cart.filter(item => !!item);
     this.buyedProduct.forEach((val)=>{
       this.productId.push(val.productId);
       this.paymentDetail.amount=this.paymentDetail.amount + parseInt(val.productPrice);
@@ -89,6 +89,12 @@ export class MakepaymentComponent implements OnInit{
     this.error = '';
     this.paymentService.createOrder(this.paymentDetail, this.productId).subscribe(
       data => {
+        if (environment.demoMode) {
+          // Demo build: no real payment gateway, so treat the order as paid.
+          sessionStorage.removeItem('cart');
+          this.router.navigate(['/productHistory']);
+          return;
+        }
         this.options.key = data.secretId;
         this.options.order_id = data.razorpayOrderId;
         this.options.amount = data.applicationFee; //paise

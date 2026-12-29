@@ -29,7 +29,7 @@ export class AuthenticationService {
     sessionStorage.setItem('bearerToken', token)
   }
   getBearerToken() {
-    sessionStorage.getItem('bearerToken');
+    return sessionStorage.getItem('bearerToken');
   }
 
   public isAuthenticated(): boolean {
